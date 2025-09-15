@@ -1,0 +1,307 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulir Keanggotaan Koperasi</title>
+  <style>
+    @page {
+      size: 21.6cm 35.6cm;
+      margin: 2cm, 2cm, 2cm, 2cm; 
+    }
+
+    body {
+      font-family: "Calibri", serif;
+      font-size: 11pt;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .container {
+    width: 17.6cm;
+    margin: auto;
+    }
+
+    .kop {
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .kop img {
+      width: 65px;
+      height: auto;
+    }
+
+    .kop-text {
+      flex: 1;
+    }
+
+    .kop h1 {
+      font-family: 'Geometr706 BlkCn BT', sans-serif;
+      font-size: 14pt;
+      margin: 0;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: rgb(143, 140, 140);
+    }
+
+    .kop h2 {
+      font-family: 'Geometr706 BlkCn BT', sans-serif;
+      font-size: 16pt;
+      margin: 0;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      text-align: center;
+      margin: 15px 0 10px;
+    }
+
+    table.info {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.info td {
+      padding: 2px 5px;
+      vertical-align: top;
+    }
+
+    table.info .spasi-atas {
+  padding-top: 15px;
+}
+
+    .paragraf {
+      margin: 10px 0;
+      line-height: 1.2;
+      text-align: justify;
+    }
+
+    .ol {
+      margin: 0 0 10px 20px;
+      padding: 0;
+    }
+
+    .ol li {
+      margin-bottom: 5px;
+      text-align: justify;
+    }
+
+    .ttd {
+  margin-top: 3px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ttd div {
+  text-align: center;
+  width: 40%;
+}
+
+.nik {
+  display: block;
+  margin-top: 5px;
+}
+
+
+    .catatan {
+      font-size: 10pt;
+      margin-top: 10px;
+    }
+
+    .kartu {
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.kartu-header {
+  border-top: 2px solid #000;
+  margin-bottom: 20px;
+}
+
+.kartu h4 {
+  text-align: center;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.foto-box {
+  border: 1px solid #000;
+  text-align: center;
+  vertical-align: top;
+  padding: 5px;
+  width: 100px;
+  height: 120px;
+}
+
+
+.data-label,
+.data-isi {
+  padding-left: 20px;
+  line-height: 1.2; 
+  vertical-align: top;
+}
+
+
+
+.footer {
+  font-family: 'Geometr706 BlkCn BT', sans-serif;
+  font-size: 10pt;
+  margin-top: 80px;
+  text-align: right;
+  padding-top: 5px;
+  color: rgb(143, 140, 140);
+}
+
+.footer a {
+  color: rgb(60, 60, 182);
+  text-decoration: none;
+}
+
+.footer .kanan {
+  text-align: right;
+  display: block;
+  width: 100%;
+  margin: 3px 0;
+}
+
+.garis {
+  border-top: 2px solid black;
+  margin: 0;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="kop">
+      <img src="{% static 'assets/images/umkm/umkm.png' %}" alt="Logo">
+      <div class="kop-text">
+        <h1>Koperasi Pemasaran Forum Komunikasi Usaha Mikro Kecil<br>dan Menengah Kabupaten Sleman</h1>
+        <h2>(KOPMAS FORKAB SLEMAN)</h2>
+      </div>
+    </div>
+
+    <div class="garis"></div>
+
+    <h3>FORMULIR KEANGGOTAAN KOPERASI</h3>
+
+    <table class="info">
+      <tr><td>Nama Lengkap</td><td>:</td><td>{{ dt_laporan.nama_lengkap}}</td></tr>
+      <tr><td>Jenis Kelamin</td><td>:</td><td>{{ dt_laporan.jenis_kelamin}}</td></tr>
+      <tr><td>Tempat/Tgl Lahir</td><td>:</td><td>{{ dt_laporan.tempat_lahir}}/{{ dt_laporan.tanggal_lahir}}</td></tr>
+      <tr><td>No. Tlp</td><td>:</td><td>{{ dt_laporan.no_telpon}}</td></tr>
+      <tr><td>Alamat</td><td>:</td><td>{{ dt_laporan.alamat}}</td></tr>
+      <tr><td>Asal Forkal</td><td>:</td><td>{{ dt_laporan.asal_korkal}}</td></tr>
+      <tr><td>Asal ForKab</td><td>:</td><td>{{ dt_laporan.asal_korkap}}</td></tr>
+      <tr>
+        <tr>
+          <td>Nama Produk</td>
+          <td>:</td>
+          <td>
+            {% for produk in dt_laporan.produk.all %}
+              {{ forloop.counter }}. {{ produk.nama_produk }}<br>
+            {% empty %}
+              Tidak ada produk.<br>
+            {% endfor %}
+          </td>
+        </tr>
+        
+      </tr>
+      <tr>
+        <td class="spasi-atas">Jenis Produk</td><td class="spasi-atas">:</td>
+        <td class="spasi-atas">
+          {% for produk in dt_laporan.produk.all %}
+          {{ forloop.counter }}. {{ produk.jenis_produk }}<br>
+          {% empty %}
+            Tidak ada produk.<br>
+          {% endfor %}
+        </td>
+      </tr>
+      
+    </table>
+
+    <div class="paragraf">
+      <p style="margin-top: 30px;">Pembayaran Simpanan Pokok Rp. 50.000,-, Simpanan Wajib pertama kali Rp. 10.000,- dan Administrasi Rp. 50.000,- dilakukan dengan cara <b>*):</b></p>
+      <ol class="ol" style="margin-left: 35px;">
+        <li><b>Tunai</b></li>
+        <li><b>Transfer atau Qris</b></li>
+      </ol>
+    </div>
+
+    <div class="paragraf">
+      <p>Setelah menjadi anggota KOPMAS FORKAB SLEMAN saya menyatakan diri sanggup :</p>
+      <ol class="ol" style="margin-left: 35px;">
+        <li>Mentaati Anggaran Dasar KOPMAS FORKAB SLEMAN;</li>
+        <li>Mentaati Anggaran Rumah Tangga KOPMAS FORKAB SLEMAN;</li>
+        <li>Mentaati Peraturan Khusus KOPMAS FORKAB SLEMAN;</li>
+        <li>Secara aktif menjalan KOPMAS FORKAB SLEMAN.</li>
+      </ol>
+    </div>
+
+    <div class="ttd">
+        <div></div>
+        <div>
+          Sleman, {{ data_modal|date:"d F Y" }}<br><br><br><br><br>
+          {{ dt_laporan.nama_lengkap}}<br>
+          <span class="nik">NIK: {{ dt_laporan.nik}}</span>
+        </div>
+      </div>
+      
+
+    <div class="catatan">
+      <p>* ) lingkari salah satu</p>
+    </div>
+
+    <div class="kartu" style="margin-top: 3px;">
+      <div class="kartu-header"></div>
+      <h4>IDENTITAS DIRI UNTUK PEMBUATAN KARTU ANGGOTA KOPMAS FORKAB SLEMAN</h4>
+      <div class="row" style="display: flex;">
+        <div class="col-3">
+          <table>
+            <tr>
+              <td rowspan="5" class="foto-box">
+                Pas Foto<br>berwarna 3x4<br>1 lembar
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="col-9">
+          <table style="width: 100%;">
+            <tr>
+              <td class="data-label">Nama Lengkap</td><td>:</td><td class="data-isi">{{ dt_laporan.nama_lengkap}}</td>
+            </tr>
+            <tr>
+              <td class="data-label">NTA</td><td>:</td><td class="data-isi">{{ dt_laporan.no_anggota}}</td>
+            </tr>
+            <tr>
+              <td class="data-label">Tempat, Tanggal Lahir</td><td>:</td><td class="data-isi">{{ dt_laporan.tempat_lahir}}/{{ dt_laporan.tanggal_lahir}}</td>
+            </tr>
+            <tr>
+              <td class="data-label">Golongan Darah</td><td>:</td><td class="data-isi">................................................................................</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      
+    </div>
+    
+      <div class="footer">
+        Jl Kaliurang KM 14 No.15A, Dsn Tegalmanding, Kel. Umbulmartani, Kapanewon Ngemplak,<br>
+        <div class="kanan">Kab. Sleman, DIY 55581</div>
+        Telp.: +62 822 2035 5453. Email:
+        <a href="mailto:koperasipemasaranforkomumkm@gmail.com">koperasipemasaranforkomumkm@gmail.com</a>
+      </div>
+
+  </div>
+
+  <script>
+    window.onload = function () {
+      window.print();
+    };
+  </script>
+</body>
+</html>

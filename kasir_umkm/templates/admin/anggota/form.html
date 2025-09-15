@@ -1,0 +1,280 @@
+{% load static %}
+<form method="post" enctype="multipart/form-data" class="form" id="profileForm" action="{% if edit %}{% url 'admin:edit_anggota' Anggota.anggota_id %}{% else %}{% url 'admin:tambah_anggota' %}{% endif %}">
+    {% csrf_token %}
+    <div class="d-flex flex-column scroll-y px-5 px-lg-10" data-kt-scroll="true">
+        {% if messages %}
+        <div class="alert alert-dismissible {% if messages.tags %}{{ messages.tags }}{% endif %}">
+            {% for message in messages %}
+            <div class="alert-text">{{ message }}</div>
+            {% endfor %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endif %}
+        
+        <!-- Bagian Data Diri Anggota -->
+<!-- input no_anggota -->
+        <div class="fv-row mb-7">
+            <label for="frm_no_anggota">Nomor Anggota</label>
+            <input type="text" name="frm_no_anggota" id="frm_no_anggota" class="form-control" value="{% if edit %}{{ Anggota.no_anggota }}{% else %}{{ next_no_anggota }}{% endif %}" readonly>
+        </div>
+
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Nama Lengkap</label>
+            <input type="text" value="{{ Anggota.nama_lengkap }}" name="frm_nama_lengkap" class="form-control form-control-solid" placeholder="Nama Lengkap" required />
+        </div>       
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">NIK</label>
+            <input type="text" value="{{ Anggota.nik }}" name="frm_nik" class="form-control form-control-solid" placeholder="Nik" maxlength="16" required />
+        </div>       
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Jenis Kelamin</label>
+            <select name="frm_jenis_kelamin" class="form-select form-select-solid" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-Laki" {% if Anggota.jenis_kelamin == 'Laki-Laki' %}selected{% endif %}>Laki-laki</option>
+                <option value="Perempuan" {% if Anggota.jenis_kelamin == 'Perempuan' %}selected{% endif %}>Perempuan</option>
+            </select>
+        </div>
+        
+        
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Tempat Lahir</label>
+            <input type="text" value="{{ Anggota.tempat_lahir }}" name="frm_tempat_lahir" class="form-control form-control-solid" placeholder="Tempat Lahir" required />
+        </div>
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Tanggal Lahir</label>
+            <input type="date" value="{{ Anggota.tanggal_lahir|date:'Y-m-d' }}" name="frm_tanggal_lahir" class="form-control form-control-solid" required />
+        </div>
+        
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">No Telpon</label>
+            <input type="text" value="{{ Anggota.no_telpon }}" name="frm_no_telpon" class="form-control form-control-solid" placeholder="Nomor Telepon" required />
+        </div> 
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Alamat</label>
+            <input type="text" value="{{ Anggota.alamat }}" name="frm_alamat" class="form-control form-control-solid" placeholder="Alamat Lengkap" required />
+        </div> 
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Asal Forkab</label>
+            <select name="frm_asal_korkap" class="form-control form-control-solid select2_kap_kal" id="frm_asal_korkap">
+                <option value="">- Pilih Kapanewon -</option>
+                {% for x, _ in kap_kal.items %}
+                    <option value="{{x}}" {% if x == Anggota.asal_korkap %}selected{% endif %}>{{x.upper}}</option>
+                {% endfor %}
+
+            </select>
+            <!-- <input type="text" value="{{ Anggota.asal_korkap }}" name="frm_asal_korkap" class="form-control form-control-solid" placeholder="Asal Korkap" required /> -->
+        </div> 
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Asal Forkal</label>
+            <select name="frm_asal_korkal"  data-value_kap="{{Anggota.asal_korkap}}" data-value_kal="{{Anggota.asal_korkal}}" class="form-control form-control-solid select2_kap_kal" id="frm_asal_korkal">
+                <option value="">- Pilih Kalurahan -</option>
+                {% for x, y in kap_kal.items %}
+                    {% for yy in y %}
+                        <option value="{{yy}}" data-kap="{{x}}">{{yy.upper}}</option>
+                    {% endfor %}
+                {% endfor %}
+
+            </select>
+            <!-- <input type="text" value="{{ Anggota.asal_korkal }}" name="frm_asal_korkal" class="form-control form-control-solid" placeholder="Asal Korkal" required /> -->
+        </div> 
+
+        <!-- Bagian Repeater Produk -->
+<!-- Di bagian repeater produk -->
+        <div id="product-repeater">
+            <div class="form-group">
+                <label class="required fw-semibold fs-6 mb-2">Produk</label>
+                <div data-repeater-list="products" id="repeater_parent">
+                    <!-- Jika ada data produk (mode edit) -->
+                    <div data-repeater-item class="mb-5">
+                        <div class="form-group row" >
+                            <div class="col-md-5">
+                                <label class="form-label">Nama Produk:</label>
+                                <input type="text" name="frm_nama_produk" class="form-control" 
+                                    placeholder="Nama Produk" required />
+                            </div>
+                            <div class="col-md-5">
+                                <label for="" class="form-label">Jenis Produk</label>
+                                <select class="form-select form-select-solid select_2"
+                                name="frm_jenis_produk">
+                                <option></option>
+                                {% for jenis in existing_jenis_produk %}
+                                    <option value="{{ jenis }}">{{ jenis }}</option>
+                                {% endfor %}
+                            </select>
+                            </div>
+                            <!-- <div class="col-md-5">
+                                <label class="form-label">Jenis Produk:</label>
+                                <input type="text" name="products[0][frm_jenis_produk]" class="form-control" 
+                                    placeholder="Jenis Produk" required />
+                            </div> -->
+                            <div class="col-md-2">
+                                <a href="javascript:;" data-repeater-delete class="btn btn-sm btn-light-danger mt-8">
+                                    <i class="ki-duotone ki-trash fs-5"></i> Hapus
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <a href="javascript:;" data-repeater-create class="btn btn-light-primary">
+                    <i class="ki-duotone ki-plus fs-3"></i> Tambah Produk
+                </a>
+            </div>
+        </div>
+
+        <!-- Tombol Submit -->
+        <div class="text-center pt-10">
+            <button type="reset" class="btn btn-light me-3" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+    </div>
+</form>
+
+{% block js %}
+<!-- Load jQuery dan plugin repeater -->
+{% if not JS_JQUERY_LOADED %}  <!-- Ganti dengan kondisi sesuai framework Anda -->
+<script src="{% static 'assets/plugins/global/plugins.bundle.js' %}"></script>
+{% endif %}
+
+<script src="{% static 'assets/js/jquery.repeater.min.js' %}"></script>
+<link href="{% static 'assets/plugins/global/plugins.bundle.css' %}" rel="stylesheet" type="text/css"/>
+{{ produk_list|json_script:"produk_list" }}
+<script>
+    {% if produk_list %}
+        var dataElement = document.getElementById('produk_list');
+        var jsonData = JSON.parse(dataElement.textContent);
+    {% endif %}
+
+    $(document).ready(function () {
+        $('#frm_asal_korkap').change();
+        // Fungsi inisialisasi Select2 yang aman
+        function initSelect2(classid) {
+            $('.select_2').select2({
+                    tags: true,
+                    allowClear: true,
+                    placeholder: 'Pilih atau tambah jenis produk',
+                    dropdownParent: $('#modal_large .modal-content')
+            });
+        }
+        
+        // Inisialisasi repeater
+        $repeater = $('#product-repeater').repeater({
+            initEmpty: false,
+            defaultValues: {},
+            show: function () {
+                // Tampilkan animasi
+                $(this).slideDown();
+                // Perbarui index name field
+                $('#repeater_parent [data-repeater-item]').each(function (index) {
+                    $(this).find('[name]').each(function () {
+                        const oldName = $(this).attr('name');
+                        const newName = oldName.replace(/\[\d+\]/, `[${index}]`);
+                        $(this).attr('name', newName);
+                    });
+                });
+
+                // Inisialisasi Select2 di item baru
+                initSelect2('.select_2');
+                
+                
+                
+            },
+            ready: function (setIndexes) {
+                initSelect2('.select_2');
+                
+            },
+            hide: function (deleteElement) {
+                if (confirm('Yakin ingin menghapus produk ini?')) {
+                    $(this).slideUp(deleteElement, function () {
+                        $(this).remove();
+
+                        // Re-index ulang setelah hapus
+                        $('#repeater_parent [data-repeater-item]').each(function (index) {
+                            $(this).find('[name]').each(function () {
+                                const oldName = $(this).attr('name');
+                                const newName = oldName.replace(/\[\d+\]/, `[${index}]`);
+                                $(this).attr('name', newName);
+                            });
+                        });
+                    });
+                }
+            }
+        });
+        {% if produk_list %}
+            $repeater.setList(jsonData);
+        {% endif %}
+    });
+
+    $('#frm_asal_korkap').change(function(){
+        kap = $(this).val();
+        select_kal = $('#frm_asal_korkal option');
+        select_kal.hide().filter(`[data-kap="${kap}"]`).show();
+        $('#frm_asal_korkal').val($('#frm_asal_korkal').data('value_kap') == kap ? $('#frm_asal_korkal').data('value_kal') : $('#frm_asal_korkal').val(''));
+    });
+</script>
+
+
+
+<!-- <script>
+    function initializeRepeater() {
+    if (typeof jQuery === 'undefined' || typeof jQuery.fn.repeater === 'undefined') {
+        console.error('Required libraries not loaded');
+        return;
+    }
+
+    $('#product-repeater').repeater({
+        initEmpty: false,
+        defaultValues: {
+            'frm_nama_produk': '',
+            'frm_jenis_produk': ''
+        },
+        show: function() {
+            $(this).slideDown();
+            // Update index untuk nama field yang baru ditambahkan
+            var index = $(this).parent().children('[data-repeater-item]').length - 1;
+            $(this).find('[name*="[frm_nama_produk]"]').attr('name', 'products[' + index + '][frm_nama_produk]');
+            $(this).find('[name*="[frm_jenis_produk]"]').attr('name', 'products[' + index + '][frm_jenis_produk]');
+        },
+        hide: function(deleteElement) {
+            if(confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+                $(this).slideUp(deleteElement);
+                // Re-index remaining items
+                $('[data-repeater-item]').each(function(idx) {
+                    $(this).find('[name*="[frm_nama_produk]"]').attr('name', 'products[' + idx + '][frm_nama_produk]');
+                    $(this).find('[name*="[frm_jenis_produk]"]').attr('name', 'products[' + idx + '][frm_jenis_produk]');
+                });
+            }
+        },
+        isFirstItemUndeletable: false
+    });
+}
+
+// Inisialisasi saat dokumen siap
+$(document).ready(initializeRepeater);
+</script>
+
+<script>
+    function initializeSelect2() {
+        $('[data-control="select2"]').select2({
+            tags: true,
+            allowClear: true,
+            placeholder: 'Pilih atau tambah jenis produk',
+            width: '100%',
+            dropdownParent: $('#profileForm')
+        });
+    }
+
+    $(document).ready(function () {
+        initializeSelect2();
+    });
+
+    // Saat tambah produk dengan repeater
+    $(document).on('click', '[data-repeater-create]', function () {
+        setTimeout(() => {
+            initializeSelect2();
+        }, 100);
+    });
+</script> -->
+
+{% endblock %}

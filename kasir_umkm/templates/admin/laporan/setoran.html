@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Bukti Setoran Modal - KOPMAS FORKAB SLEMAN</title>
+  <style>
+
+body {
+  font-family: "Calibri";
+  font-size: 11pt;
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  font-family: "Calibri";
+}
+
+@media print {
+  @page {
+    size: A5;
+    margin:  0cm 1cm 0cm 1cm;
+  }
+}
+.container {
+  max-width: 14.8cm;    
+  margin: auto;
+  padding: 0;
+}
+
+.kop {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(143, 140, 140);
+}
+
+.kop img {
+  width: 65px;
+  height: auto;
+}
+
+.kop-text {
+  flex: 1;
+}
+
+.kop h1 {
+  font-family: 'Geometr706 BlkCn BT', sans-serif;
+  font-size: 12pt;
+  margin: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.kop h2 {
+  font-family: 'Geometr706 BlkCn BT', sans-serif;
+  font-size: 14pt;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.garis {
+  border-top: 2px solid black;
+  margin: 0;
+}
+
+h3 {
+  text-align: center;
+  font-weight: bold;
+  margin: 10px 0 10px 0;
+}
+
+
+.info td {
+  vertical-align: top;
+}
+
+.rincian p {
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+
+.rincian table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rincian td {
+  padding: 2px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.terbilang {
+  margin-top: 3px;
+  font-weight: bold;
+}
+
+.isi {
+  margin-top: 15px;
+  text-align: justify;
+
+}
+
+.isi p {
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+.isi ol {
+  margin-left: 20px;
+  padding-left: 0;
+  margin-top: 5px;
+}
+
+.isi li {
+  margin-bottom: 5px;
+  text-align: justify;
+}
+
+.ttd {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ttd div {
+  text-align: center;
+  width: 30%;
+}
+
+.footer {
+  font-family: 'Geometr706 BlkCn BT', sans-serif;
+  font-size: 10pt;
+  margin-top: 8px;
+  text-align: right;
+  padding-top: 5px;
+  color: rgb(143, 140, 140);
+}
+
+.footer a {
+  color: rgb(60, 60, 182);
+  text-decoration: none;
+}
+
+.footer .kanan {
+  text-align: right;
+  display: block;
+  width: 100%;
+  margin: 3px 0;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="kop">
+        <img src="{% static 'assets/images/umkm/umkm.png' %}" alt="Logo Koperasi" />
+        <div class="kop-text">
+          <h1>KOPERASI PEMASARAN FORUM KOMUNIKASI USAHA MIKRO</h1>
+          <h1>KECIL DAN MENENGAH KABUPATEN SLEMAN</h1>
+          <h2>(KOPMAS FORKAB SLEMAN)</h2>
+        </div>
+      </div>
+    <div class="garis"></div>
+
+    <h3>BUKTI SETORAN MODAL</h3>
+
+    <table class="info">
+      <tr><td>Nama Lengkap</td><td>: {{ dt_transaksi.anggota_id.nama_lengkap}}</td></tr>
+      <tr><td>NIK</td><td>: {{ dt_transaksi.anggota_id.nik}}</td></tr>
+      <tr><td>Jenis Kelamin</td><td>: {{ dt_transaksi.anggota_id.jenis_kelamin}}</td></tr>
+      <tr><td>No. Anggota</td><td>: {{ dt_transaksi.anggota_id.no_anggota}}</td></tr>
+    </table>
+
+    <div class="rincian">
+      <p>Dengan ini kami bermaksud menyetorkan sejumlah uang dengan rincian sebagai berikut:</p>
+      <table>
+        <tr><td>1. Simpanan Pokok</td><td style=" max-width: 10px !important;">Rp.</td><td style=" max-width: 24px !important;">{{ dt_transaksi.simpanan_produk}}</td></tr>
+        <tr><td>2. Simpanan Wajib</td><td style=" max-width: 10px !important;">Rp.</td><td style=" max-width: 10px !important;">{{ dt_transaksi.simpanan_wajib}}</td></tr>
+        <tr><td>3. Administrasi</td><td style=" max-width: 10px !important;">Rp.</td><td style=" max-width: 10px !important;">{{ dt_transaksi.biaya_iuran}}</td></tr>
+        <tr><td>4. Simpanan Sukarela</td><td style=" max-width: 10px !important;">Rp.</td><td style=" max-width: 10px !important;">{{ dt_transaksi.iuran}}</td></tr>
+        <tr class="bold"><td>TOTAL</td><td style=" max-width: 10px !important; border-top: 1px solid #000;">Rp.</td><td style="max-width: 10px !important; border-top: 1px solid #000;">{{ dt_transaksi.total_keseluruhan}}</td></tr>
+      </table>
+    </div>
+
+    <div class="terbilang">Terbilang: <u>{{ terbilang_total }}</u></div>
+
+    <div class="isi" style="font-size: 11pt;">
+        <p>
+          Bahwa sejumlah uang tersebut di atas saya setorkan kepada Koperasi Pemasaran Forum Komunikasi Usaha Mikro Kecil dan Menengah Kabupaten Sleman
+          <br>(KOPMAS FORKAB SLEMAN):
+        </p>
+        <ol>
+          <li>Atas kehendak sendiri tanpa ada unsur paksaan dari siapapun.</li>
+          <li>Jika dikemudian hari saya keluar dan atau dikeluarkan dari anggota KOPMAS FORKAB SLEMAN, saya hanya punya hak menerima pengembalian modal sejumlah Simpanan Pokok dikurangi hutang saya.</li>
+          <li>Dalam hal terjadi tersebut pada poin 2, sejumlah uang dimaksud akan diterimakan setelah ada persetujuan dan atau melalui Rapat Anggota.</li>
+        </ol>
+      </div>
+      
+
+    <div style="text-align: right;">Sleman, {{ data_modal|date:"d F Y" }}</div>
+
+    <div class="ttd">
+      <div>Penerima<br><br><br><br>Bendahara</div>
+      <div>Penyetor<br><br><br><br>{{ dt_transaksi.anggota_id.nama_lengkap}}</div>
+    </div>
+
+
+    <div class="footer">
+        Jl Kaliurang KM 14 No.15A, Dsn Tegalmanding, Kel. Umbulmartani, Kapanewon Ngemplak,<br>
+        <div class="kanan">Kab. Sleman, DIY 55581</div>
+        Telp.: +62 822 2035 5453. Email:
+        <a href="mailto:koperasipemasaranforkomumkm@gmail.com">koperasipemasaranforkomumkm@gmail.com</a>
+      </div>
+      
+      
+  </div>
+
+  <script>
+    window.onload = function () {
+      window.print();
+    };
+  </script>
+  
+</body>
+</html>

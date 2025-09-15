@@ -1,0 +1,131 @@
+{% load static %}
+<form method="post" enctype="multipart/form-data" class="form" id="profileForm" action="{% if edit %}{% url 'admin:edit_transaksi' Transaksi.transaksi_id %}{% else %}{% url 'admin:tambah_transaksi' %}{% endif %}">
+    {% csrf_token %}
+    <div class="d-flex flex-column scroll-y px-5 px-lg-10" data-kt-scroll="true">
+        {% if messages %}
+        <div class="alert alert-dismissible {% if messages.tags %}{{ messages.tags }}{% endif %}">
+            {% for message in messages %}
+            <div class="alert-text">{{ message }}</div>
+            {% endfor %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endif %}
+        
+        <!-- Bagian Data Diri transaksi -->
+         
+
+
+        
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Pilih Anggota</label>
+            <select name="frm_anggota_id" id="anggotaSelect" class="form-select form-select-solid" required>
+                <option value="">-- Pilih Anggota --</option>
+                {% for anggota in anggota_list %}
+                <option value="{{ anggota.anggota_id }}" {% if anggota.anggota_id == Transaksi.anggota_id.anggota_id %}selected{% endif %}>
+                    {{ anggota.no_anggota }} - {{ anggota.nama_lengkap }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Simpanan Pokok</label>
+            <input type="text" value="Rp.50.000" class="form-control form-control-solid" readonly />
+        </div>       
+        
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Simpanan Wajib</label>
+            <input type="text" id="simpananWajibDisplay" 
+                   value="{{ Transaksi.simpanan_wajib|default:'Rp.10.000' }}" 
+                   class="form-control form-control-solid mb-3" readonly />
+            <input type="hidden" name="frm_simpanan_wajib" id="realSimpananWajib" 
+                   value="{{ Transaksi.simpanan_wajib|slice:'3:'|cut:'.'|cut:','|default:'10000' }}">
+            
+            <div class="form-check">
+                <input class="form-check-input jangka-waktu" type="radio" 
+                       name="frm_jangka_waktu" id="jangka1" value="1" 
+                       {% if jangka_waktu == 1 %}checked{% endif %}>
+                <label class="form-check-label" for="jangka1">
+                    1 Bulan (Rp.10.000)
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input jangka-waktu" type="radio" 
+                       name="frm_jangka_waktu" id="jangka5" value="5"
+                       {% if jangka_waktu == 5 %}checked{% endif %}>
+                <label class="form-check-label" for="jangka5">
+                    5 Bulan (Rp.50.000)
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input jangka-waktu" type="radio" 
+                       name="frm_jangka_waktu" id="jangka12" value="12"
+                       {% if jangka_waktu == 12 %}checked{% endif %}>
+                <label class="form-check-label" for="jangka12">
+                    12 Bulan (Rp.120.000)
+                </label>
+            </div>
+        </div>
+        
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Biaya Iuran</label>
+            <input type="text" value="Rp.50.000" class="form-control form-control-solid" readonly />
+        </div> 
+        
+        <div class="fv-row mb-7">
+            <label class="required fw-semibold fs-6 mb-2">Iuran Sk</label>
+            <input type="text" value="Rp.10.000" class="form-control form-control-solid" readonly />
+        </div>
+
+        <!-- Bagian Repeater Produk -->
+<!-- Di bagian repeater produk -->
+
+
+        <!-- Tombol Submit -->
+        <div class="text-center pt-10">
+            <button type="reset" class="btn btn-light me-3" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+    </div>
+</form>
+
+{% block js %}
+
+
+{% endblock %}
+        
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        function formatCurrency(value) {
+            return 'Rp.' + parseInt(value).toLocaleString('id-ID');
+        }
+    
+        function parseCurrency(currencyStr) {
+            return parseInt(currencyStr.replace(/[^\d]/g, ''));
+        }
+    
+        const radios = document.querySelectorAll('.jangka-waktu');
+        const displayField = document.getElementById('simpananWajibDisplay');
+        const realInput = document.getElementById('realSimpananWajib');
+    
+        function updateSimpananWajib(months) {
+            const total = 10000 * months;
+            displayField.value = formatCurrency(total);
+            realInput.value = total;
+        }
+    
+        // Initialize based on checked radio
+        const checkedRadio = document.querySelector('.jangka-waktu:checked');
+        if (checkedRadio) {
+            updateSimpananWajib(parseInt(checkedRadio.value));
+        }
+    
+        // Update on change
+        radios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                updateSimpananWajib(parseInt(this.value));
+            });
+        });
+    });
+    </script>
